@@ -13,7 +13,7 @@ const BOT_TOKEN = process.env.BOT_TOKEN;
 const CHAT_ID   = process.env.CHAT_ID;
 
 // Serve HTML from the parent folder
-app.use(express.static(path.join(__dirname, '..')));
+app.use(express.static(__dirname));
 
 // Auto-append .html if no extension
 app.use(function (req, res, next) {
@@ -21,7 +21,7 @@ app.use(function (req, res, next) {
     if (req.path.includes('.')) return next();
     if (req.path.startsWith('/api/')) return next();
     const fs = require('fs');
-    const file = path.join(__dirname, '..', req.path + '.html');
+    const file = path.join(__dirname, req.path + '.html');
     if (fs.existsSync(file)) return res.sendFile(file);
     next();
 });
